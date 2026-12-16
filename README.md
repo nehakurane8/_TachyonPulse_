@@ -1,21 +1,24 @@
-TachyonPulse
+# TachyonPulse
 
-TachyonPulse is a Python-based process profiling project focused on collecting stack traces from running Python processes.
+TachyonPulse is a Python-based tool designed to collect stack traces from running Python processes.
 
-Project Overview
+## Project Overview
 
-The project includes tools for attaching to Python processes and collecting stack trace information in different formats.
+The project focuses on capturing and verifying stack trace information from running Python processes. It supports normal process attachment and async-aware stack trace collection.
 
-Features
+## Features
 
 - Normal process attachment
 - Async-aware stack trace capture
 - JSONL trace collection
-- Text-based stack dump output
-- Capture verification scripts
+- Text-based stack dumps
+- Capture verification
+- Stack trace collection in JSON and TXT formats
+- Invalid Process ID error handling
 
-Project Structure
+## Project Structure
 
+```text
 _TachyonPulse_/
 │
 ├── profiler/
@@ -24,29 +27,56 @@ _TachyonPulse_/
 │   └── verify_capture.py
 │
 ├── stack_trace_collection/
-│   ├── stack_collector.py
-│   └── README.md
+│   ├── __init__.py
+│   ├── README.md
+│   └── stack_collector.py
 │
-├── captures/
-├── collected_traces/
-├── COMMAND.md
-├── dummy_target.py
-├── verify_capture.py
 ├── README.md
 └── requirements.txt
+```
 
-Technologies
+## Requirements
 
-- Python
-- JSONL
-- PowerShell
-- Git and GitHub
+- Python 3.15
+- Windows or a compatible Python environment
 
-Verification
+No external dependencies are required for the stack trace collection module. It uses Python standard library modules.
+
+## How to Run
+
+Start the dummy target process:
+
+```powershell
+py -3.15 profiler\dummy_target.py
+```
+
+Open another terminal and run the stack trace collector using the target Process ID:
+
+```powershell
+py -3.15 stack_trace_collection\stack_collector.py --pid <PID>
+```
+
+Replace `<PID>` with the actual Process ID displayed by the dummy target.
+
+## Verification
 
 Run the capture verification script:
 
+```powershell
 py -3.15 profiler\verify_capture.py
+```
 
-Author
-Neha Kurane
+The verification checks normal attach capture, async-aware capture, and TXT stack dump generation.
+
+## Output
+
+The stack trace collector generates:
+
+- TXT file containing stack trace information.
+- JSON file containing structured stack trace data.
+
+Generated files are stored in the `collected_traces` directory.
+
+## Project Module
+
+**Member 4 – Stack Trace Collection / Capture Developer** 
